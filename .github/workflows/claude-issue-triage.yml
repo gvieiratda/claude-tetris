@@ -62,6 +62,11 @@ jobs:
                - Cómo verificarlo.
                - Riesgos y preguntas abiertas.
 
+               El diagnóstico se publica como comentario del issue, así que usa GitHub Flavored
+               Markdown que GitHub renderice bien: rutas e identificadores entre `comillas invertidas`,
+               código en bloques con ``` y su lenguaje, y listas o tablas en sintaxis Markdown.
+               No envuelvas todo el diagnóstico en un bloque de código.
+
             Distingue lo que has comprobado en el código de lo que son suposiciones.
             Si al issue le falta información, dilo y lista lo que hay que preguntar.
           claude_args: |
