@@ -25,7 +25,8 @@ All logic is in `game.js`, a single classic script (no modules) loaded at the en
 - **Collision is the only movement guard.** Every move or rotation checks `collide(shape, x, y)` before mutating `current`. `ghostY()` reuses it, and `tryRotate()` uses it to try horizontal kicks (clockwise rotation only).
 - **HUD is updated manually.** `score`, `lines` and `level` reach the DOM only through `updateHUD()`. `hardDrop` relies on the `updateHUD()` at the end of the `keydown` handler.
 - **Loop control.** Pause and game over work by cancelling `animId`. `loop()` reschedules itself at the end of each frame, so cancelling from code that runs inside `loop()` does not stop it.
-- **One overlay for two states.** `#overlay` shows both pause and game over, so whatever leaves either state must hide it.
+- **One overlay for two states.** `#overlay` shows both pause and game over: enter with `openMenu()` (`.pause-only` elements are hidden on game over) and leave with `closeMenu()`.
+- **Start level.** `#start-level` holds the choice for the next game; only `init()` reads it, into `startLevel`.
 
 ## Dimensions
 
