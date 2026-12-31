@@ -103,7 +103,8 @@ El juego se compone de tres archivos que cooperan:
 Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
-- Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
+- Un panel a la izquierda con la lista de controles.
+- Un panel a la derecha con `SCORE`, `LINES`, `LEVEL` y la vista de la siguiente pieza.
 - Un overlay para la **pantalla de inicio** y los estados **PAUSA** y **GAME OVER**.
 
 ### 2. `style.css`
