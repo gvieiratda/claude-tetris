@@ -4,10 +4,102 @@
   padding: 0;
 }
 
+/* ---- Skins (defaults = Retro) ---- */
 body {
-  background: #0f0f17;
-  color: #e0e0e0;
-  font-family: system-ui, -apple-system, sans-serif;
+  --bg: #0f0f17;
+  --text: #e0e0e0;
+  --surface: #1a1a25;
+  --border: #2a2a3a;
+  --accent: #7aa2f7;
+  --accent-hover: #9bbdff;
+  --muted: #555570;
+  --soft: #888;
+  --key-bg: #22223a;
+  --key-border: #3a3a5a;
+  --key-text: #aaa;
+  --danger: #e57373;
+  --overlay: rgba(10, 10, 20, 0.75);
+  --title-shadow: 0 0 20px rgba(122, 162, 247, 0.4);
+  --radius: 4px;
+  --shadow: rgba(0, 0, 0, 0.6);
+  --font: system-ui, -apple-system, sans-serif;
+}
+
+body[data-skin="neon"] {
+  --bg: #000;
+  --surface: #000;
+  --border: #00f0ff;
+  --accent: #00f0ff;
+  --accent-hover: #8ff8ff;
+  --muted: #d400ff;
+  --soft: #b0b0c0;
+  --key-bg: #000;
+  --key-border: #d400ff;
+  --key-text: #fff;
+  --danger: #ff073a;
+  --overlay: rgba(0, 0, 0, 0.75);
+  --title-shadow: 0 0 8px #00f0ff, 0 0 24px #00f0ff;
+}
+
+body[data-skin="pastel"] {
+  --bg: #fdf1f4;
+  --text: #5b5170;
+  --surface: #fffafc;
+  --border: #e8cfdc;
+  --accent: #8e7cc3;
+  --accent-hover: #a996da;
+  --muted: #a58ba6;
+  --soft: #7d6f8c;
+  --key-bg: #fff;
+  --key-border: #e0cbe0;
+  --key-text: #6d5f80;
+  --danger: #d9707f;
+  --overlay: rgba(253, 241, 244, 0.8);
+  --title-shadow: 0 3px 0 #f4c6d4;
+  --radius: 12px;
+  --shadow: rgba(142, 124, 195, 0.25);
+}
+
+body[data-skin="pixel"] {
+  --bg: #1d1b33;
+  --text: #fff1e8;
+  --surface: #14132a;
+  --border: #fff1e8;
+  --accent: #ffec27;
+  --accent-hover: #fff799;
+  --muted: #ff77a8;
+  --soft: #c2c3c7;
+  --key-bg: #2b2b44;
+  --key-border: #c2c3c7;
+  --key-text: #fff1e8;
+  --danger: #ff004d;
+  --overlay: rgba(20, 19, 42, 0.8);
+  --title-shadow: 4px 4px 0 #ff004d;
+  --radius: 0;
+  --font: 'Courier New', Courier, monospace;
+}
+
+.skin-picker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+#skin-select {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4px 8px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -27,8 +119,8 @@ body {
   font-weight: 800;
   letter-spacing: 12px;
   padding-left: 12px; /* compensa el letter-spacing para centrar */
-  color: #7aa2f7;
-  text-shadow: 0 0 20px rgba(122, 162, 247, 0.4);
+  color: var(--accent);
+  text-shadow: var(--title-shadow);
 }
 
 .wrapper {
@@ -43,10 +135,10 @@ body {
 
 #board {
   display: block;
-  border: 1px solid #2a2a3a;
-  background: #1a1a25;
-  border-radius: 4px;
-  box-shadow: 0 0 40px rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: 0 0 40px var(--shadow);
 }
 
 /* ---- Panel lateral ---- */
@@ -67,7 +159,7 @@ body {
 .label {
   font-size: 10px;
   letter-spacing: 2px;
-  color: #555570;
+  color: var(--muted);
   font-weight: 600;
 }
 
@@ -75,16 +167,16 @@ body {
   font-family: 'Courier New', Courier, monospace;
   font-size: 26px;
   font-weight: 700;
-  color: #7aa2f7;
+  color: var(--accent);
   letter-spacing: 1px;
 }
 
 #next-canvas,
 #hold-canvas {
   display: block;
-  border: 1px solid #2a2a3a;
-  background: #1a1a25;
-  border-radius: 4px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  border-radius: var(--radius);
 }
 
 /* ---- Controles ---- */
@@ -97,20 +189,20 @@ body {
 
 .controls li {
   font-size: 12px;
-  color: #888;
+  color: var(--soft);
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
 kbd {
-  background: #22223a;
-  border: 1px solid #3a3a5a;
+  background: var(--key-bg);
+  border: 1px solid var(--key-border);
   border-radius: 3px;
   padding: 1px 6px;
   font-size: 11px;
   font-family: inherit;
-  color: #aaa;
+  color: var(--key-text);
 }
 
 /* ---- Overlay ---- */
@@ -120,9 +212,9 @@ kbd {
   display: flex;
   align-items: center;
   justify-content: center;
-  background: rgba(10, 10, 20, 0.75);
+  background: var(--overlay);
   backdrop-filter: blur(4px);
-  border-radius: 4px;
+  border-radius: var(--radius);
 }
 
 .hidden {
@@ -141,13 +233,13 @@ kbd {
   font-size: 28px;
   font-weight: 800;
   letter-spacing: 4px;
-  color: #e57373;
+  color: var(--danger);
 }
 
 #overlay-score {
   font-family: 'Courier New', Courier, monospace;
   font-size: 14px;
-  color: #7aa2f7;
+  color: var(--accent);
 }
 
 .overlay-view {
@@ -159,10 +251,10 @@ kbd {
 
 .menu-btn {
   width: 180px;
-  background: #7aa2f7;
-  color: #0f0f17;
-  border: 1px solid #7aa2f7;
-  border-radius: 6px;
+  background: var(--accent);
+  color: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
   padding: 10px 0;
   font-size: 14px;
   font-weight: 700;
@@ -172,16 +264,16 @@ kbd {
 }
 
 .menu-btn:hover {
-  background: #9bbdff;
+  background: var(--accent-hover);
 }
 
 .menu-btn.secondary {
   background: transparent;
-  color: #7aa2f7;
+  color: var(--accent);
 }
 
 .menu-btn.secondary:hover {
-  background: #22223a;
+  background: var(--key-bg);
 }
 
 .start-level {
@@ -191,21 +283,21 @@ kbd {
   gap: 6px;
   margin-top: 8px;
   font-size: 12px;
-  color: #e0e0e0;
+  color: var(--text);
 }
 
 .start-level select {
   width: 180px;
-  background: #22223a;
-  color: #e0e0e0;
-  border: 1px solid #3a3a5a;
-  border-radius: 6px;
+  background: var(--key-bg);
+  color: var(--text);
+  border: 1px solid var(--key-border);
+  border-radius: var(--radius);
   padding: 6px 10px;
   font: inherit;
 }
 
 .start-level small {
-  color: #888;
+  color: var(--soft);
 }
 
 #controls-view ul {
@@ -214,5 +306,5 @@ kbd {
 
 #controls-view li {
   font-size: 14px;
-  color: #e0e0e0;
+  color: var(--text);
 }

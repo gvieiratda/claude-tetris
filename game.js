@@ -4,16 +4,83 @@ const COLS = 10;
 const ROWS = 20;
 const BLOCK = 30;
 
-const COLORS = [
-  null,
-  '#4dd0e1', // I - cyan
-  '#ffd54f', // O - yellow
-  '#ba68c8', // T - purple
-  '#81c784', // S - green
-  '#e57373', // Z - red
-  '#7986cb', // J - indigo
-  '#ffb74d', // L - orange
-];
+// Each skin has its own palette (indexed by piece type), grid color and block painter.
+// Page colors for each skin live in style.css under body[data-skin="..."].
+const SKINS = {
+  retro: {
+    colors: [
+      null,
+      '#4dd0e1', // I - cyan
+      '#ffd54f', // O - yellow
+      '#ba68c8', // T - purple
+      '#81c784', // S - green
+      '#e57373', // Z - red
+      '#7986cb', // J - indigo
+      '#ffb74d', // L - orange
+    ],
+    grid: '#22222e',
+    drawCell(context, px, py, size, color) {
+      context.fillStyle = color;
+      context.fillRect(px + 1, py + 1, size - 2, size - 2);
+      // highlight
+      context.fillStyle = 'rgba(255,255,255,0.12)';
+      context.fillRect(px + 1, py + 1, size - 2, 4);
+    },
+  },
+  neon: {
+    colors: [null, '#00f0ff', '#fff200', '#d400ff', '#39ff14', '#ff073a', '#3d5afe', '#ff9100'],
+    grid: '#141414',
+    drawCell(context, px, py, size, color) {
+      context.shadowColor = color;
+      context.shadowBlur = 12;
+      context.strokeStyle = color;
+      context.lineWidth = 2;
+      context.strokeRect(px + 3, py + 3, size - 6, size - 6);
+      context.fillStyle = color;
+      context.fillRect(px + 8, py + 8, size - 16, size - 16);
+    },
+  },
+  pastel: {
+    colors: [null, '#a8dee6', '#fbe7a1', '#d7bde8', '#bfe3b4', '#f4b6b6', '#b8c4ee', '#f9cfa4'],
+    grid: '#eadfe6',
+    drawCell(context, px, py, size, color) {
+      context.fillStyle = color;
+      context.beginPath();
+      context.roundRect(px + 1.5, py + 1.5, size - 3, size - 3, 8);
+      context.fill();
+      context.fillStyle = 'rgba(255,255,255,0.45)';
+      context.beginPath();
+      context.roundRect(px + 5, py + 4, size - 10, 6, 3);
+      context.fill();
+    },
+  },
+  pixel: {
+    colors: [null, '#29adff', '#ffec27', '#a35bd6', '#00e436', '#ff004d', '#4a6cd4', '#ffa300'],
+    grid: '#2b2b44',
+    drawCell(context, px, py, size, color) {
+      const u = size / 10; // one "art pixel"
+      context.fillStyle = color;
+      context.fillRect(px, py, size, size);
+      // dithered texture
+      context.fillStyle = 'rgba(0,0,0,0.18)';
+      for (let r = 2; r < 8; r++)
+        for (let c = 2; c < 8; c++)
+          if ((r + c) % 2 === 0) context.fillRect(px + c * u, py + r * u, u, u);
+      // bevel: light top/left, dark bottom/right
+      context.fillStyle = 'rgba(255,255,255,0.45)';
+      context.fillRect(px, py, size, u);
+      context.fillRect(px, py + u, u, size - u);
+      context.fillStyle = 'rgba(0,0,0,0.4)';
+      context.fillRect(px + u, py + size - u, size - u, u);
+      context.fillRect(px + size - u, py + u, u, size - 2 * u);
+      // glint
+      context.fillStyle = 'rgba(255,255,255,0.7)';
+      context.fillRect(px + 2 * u, py + 2 * u, u, u);
+    },
+  },
+};
+const DEFAULT_SKIN = 'retro';
+const SKIN_STORAGE_KEY = 'tetris-skin';
 
 const PIECES = [
   null,
@@ -50,9 +117,12 @@ const controlsView = document.getElementById('controls-view');
 const startLevelSelect = document.getElementById('start-level');
 const pauseOnlyEls = document.querySelectorAll('.pause-only');
 
+const skinSelect = document.getElementById('skin-select');
+
 let board, current, next, held, canHold, score, lines, level, paused, gameOver, lastTime, dropAccum, dropInterval, animId;
 let startLevel;    // level the current game began at
 let ignoreRepeat;  // true after the menu closes, until a fresh key press
+let skin = SKINS[DEFAULT_SKIN];
 
 function createBoard() {
   return Array.from({ length: ROWS }, () => new Array(COLS).fill(0));
@@ -178,18 +248,14 @@ function updateHUD() {
 
 function drawBlock(context, x, y, colorIndex, size, alpha) {
   if (!colorIndex) return;
-  const color = COLORS[colorIndex];
+  context.save();
   context.globalAlpha = alpha ?? 1;
-  context.fillStyle = color;
-  context.fillRect(x * size + 1, y * size + 1, size - 2, size - 2);
-  // highlight
-  context.fillStyle = 'rgba(255,255,255,0.12)';
-  context.fillRect(x * size + 1, y * size + 1, size - 2, 4);
-  context.globalAlpha = 1;
+  skin.drawCell(context, x * size, y * size, size, skin.colors[colorIndex]);
+  context.restore();
 }
 
 function drawGrid() {
-  ctx.strokeStyle = '#22222e';
+  ctx.strokeStyle = skin.grid;
   ctx.lineWidth = 0.5;
   for (let c = 1; c < COLS; c++) {
     ctx.beginPath();
@@ -245,6 +311,27 @@ function drawPreview(context, cnv, piece) {
   for (let r = 0; r < shape.length; r++)
     for (let c = 0; c < shape[r].length; c++)
       drawBlock(context, offX + c, offY + r, shape[r][c], NB);
+}
+
+// localStorage can throw (blocked storage, some file:// setups); the game must still run.
+function loadSkin() {
+  try {
+    const saved = localStorage.getItem(SKIN_STORAGE_KEY);
+    if (Object.hasOwn(SKINS, saved)) return saved;
+  } catch {}
+  return DEFAULT_SKIN;
+}
+
+function saveSkin(name) {
+  try {
+    localStorage.setItem(SKIN_STORAGE_KEY, name);
+  } catch {}
+}
+
+function applySkin(name) {
+  skin = SKINS[name];
+  skinSelect.value = name;
+  document.body.dataset.skin = name;
 }
 
 function holdPiece() {
@@ -341,6 +428,11 @@ function init() {
 }
 
 document.addEventListener('keydown', e => {
+  // A focused selector would also react to game keys (arrows, type-ahead on P).
+  if (e.target === skinSelect && !['Tab', 'Enter', 'Escape'].includes(e.code)) {
+    e.preventDefault();
+    skinSelect.blur();
+  }
   if (e.code === 'KeyP' || e.code === 'Escape') {
     if (!e.repeat) togglePause();
     return;
@@ -384,4 +476,15 @@ backBtn.addEventListener('click', () => showControls(false));
 
 for (let n = 1; n <= MAX_START_LEVEL; n++) startLevelSelect.add(new Option(n, n));
 
+skinSelect.addEventListener('change', () => {
+  applySkin(skinSelect.value);
+  saveSkin(skinSelect.value);
+  skinSelect.blur();
+  // redraw now: the loop is stopped while paused or after game over
+  draw();
+  drawNext();
+  drawHold();
+});
+
+applySkin(loadSkin());
 init();
