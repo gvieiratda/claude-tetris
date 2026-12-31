@@ -150,8 +150,8 @@ kbd {
   color: #7aa2f7;
 }
 
-#restart-btn {
-  margin-top: 8px;
+#restart-btn,
+#name-form button {
   background: #7aa2f7;
   color: #0f0f17;
   border: none;
@@ -164,6 +164,87 @@ kbd {
   transition: background 0.15s;
 }
 
-#restart-btn:hover {
+#restart-btn {
+  margin-top: 8px;
+}
+
+#restart-btn:hover,
+#name-form button:hover {
   background: #9bbdff;
+}
+
+/* ---- Récords ---- */
+[hidden] {
+  display: none !important;
+}
+
+#record-msg {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffd54f;
+}
+
+#name-form {
+  display: flex;
+  gap: 8px;
+}
+
+#name-input {
+  width: 160px;
+  background: #1a1a25;
+  border: 1px solid #3a3a5a;
+  border-radius: 6px;
+  padding: 8px 10px;
+  color: #e0e0e0;
+  font: inherit;
+  font-size: 14px;
+}
+
+#records table {
+  width: 280px;
+  border-collapse: collapse;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+}
+
+#records th {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #8888a8;
+}
+
+#records th,
+#records td {
+  padding: 3px 6px;
+  text-align: left;
+}
+
+#records th:last-child,
+#records td:last-child {
+  text-align: right;
+}
+
+#records tr.highlight {
+  background: rgba(255, 213, 79, 0.18);
+  color: #ffd54f;
+  font-weight: 700;
+}
+
+.stats {
+  margin-top: 8px;
+  font-size: 12px;
+  color: #aaa;
+}
+
+#reset-records-btn {
+  background: none;
+  border: none;
+  color: #8888a8;
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#reset-records-btn:hover {
+  color: #e57373;
 }
