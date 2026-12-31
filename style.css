@@ -249,7 +249,8 @@ kbd {
   align-items: center;
 }
 
-.menu-btn {
+.menu-btn,
+#name-form button {
   width: 180px;
   background: var(--accent);
   color: var(--bg);
@@ -263,7 +264,8 @@ kbd {
   transition: background 0.15s;
 }
 
-.menu-btn:hover {
+.menu-btn:hover,
+#name-form button:hover {
   background: var(--accent-hover);
 }
 
@@ -307,4 +309,85 @@ kbd {
 #controls-view li {
   font-size: 14px;
   color: var(--text);
+}
+
+#name-form button {
+  width: auto;
+  padding: 8px 16px;
+}
+
+/* ---- Récords ---- */
+[hidden] {
+  display: none !important;
+}
+
+#record-msg {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+#name-form {
+  display: flex;
+  gap: 8px;
+}
+
+#name-input {
+  width: 160px;
+  background: var(--surface);
+  border: 1px solid var(--key-border);
+  border-radius: var(--radius);
+  padding: 8px 10px;
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+}
+
+#records table {
+  width: 280px;
+  border-collapse: collapse;
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 14px;
+}
+
+#records th {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--soft);
+}
+
+#records th,
+#records td {
+  padding: 3px 6px;
+  text-align: left;
+}
+
+#records th:last-child,
+#records td:last-child {
+  text-align: right;
+}
+
+#records tr.highlight {
+  background: var(--key-bg);
+  color: var(--accent);
+  font-weight: 700;
+}
+
+.stats {
+  margin-top: 8px;
+  font-size: 12px;
+  color: var(--soft);
+}
+
+#reset-records-btn {
+  background: none;
+  border: none;
+  color: var(--soft);
+  font-size: 12px;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+#reset-records-btn:hover {
+  color: var(--danger);
 }

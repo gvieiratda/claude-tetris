@@ -45,6 +45,8 @@ Es una versión jugable del Tetris clásico con todas las mecánicas que esperar
 - **Menú de pausa** con reanudar, reiniciar, lista de controles y selector de nivel inicial (1–10, se aplica en la próxima partida).
 - **Game Over** con opción de reinicio.
 - **Skins** (Retro, Neon, Pastel, Pixel art) seleccionables sin recargar; la elección se guarda en `localStorage`.
+- **Pantalla de inicio** con la tabla de récords.
+- **Récords locales** (`localStorage`): top 5 con nombre del jugador, mejor combo (piezas consecutivas que eliminan líneas) y máximo de líneas en una partida. Si reinicias sin guardar el nombre, la puntuación se guarda como «Anónimo». Se pueden borrar con «Borrar récords».
 
 ---
 
@@ -102,7 +104,7 @@ Define la estructura visual:
 
 - Un `<canvas id="board">` de **300 × 600** píxeles donde se renderiza el tablero.
 - Un panel lateral con `SCORE`, `LINES`, `LEVEL`, vista de la siguiente pieza y la lista de controles.
-- Un overlay para los estados **PAUSA** y **GAME OVER**.
+- Un overlay para la **pantalla de inicio** y los estados **PAUSA** y **GAME OVER**.
 
 ### 2. `style.css`
 
@@ -125,6 +127,7 @@ Contiene toda la lógica del juego. A grandes rasgos:
 ### Flujo del juego
 
 ```
+showStartScreen()                    → botón «Jugar»
 init()
   ├─ createBoard()                  → matriz vacía
   ├─ next = randomPiece()
